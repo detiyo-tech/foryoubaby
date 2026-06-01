@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fairy Garden Birthday</title>
+<style>
+    /* ENVELOPE PAGE */
+
+.envelope-container{
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+}
+
+.envelope{
+position:relative;
+width:350px;
+height:230px;
+background:#a00000;
+border-radius:8px;
+cursor:pointer;
+transition:.4s;
+box-shadow:
+0 0 30px rgba(255,0,0,.4);
+}
+
+.envelope:hover{
+transform:scale(1.03);
+}
+
+.envelope::before{
+content:'';
+position:absolute;
+top:0;
+left:0;
+width:0;
+height:0;
+
+border-left:175px solid transparent;
+border-right:175px solid transparent;
+border-top:120px solid #c40000;
+}
+
+.envelope::after{
+content:'';
+position:absolute;
+bottom:0;
+left:0;
+
+width:0;
+height:0;
+
+border-left:175px solid transparent;
+border-right:175px solid transparent;
+border-bottom:120px solid #8a0000;
+}
+
+.seal{
+position:absolute;
+top:50%;
+left:50%;
+
+transform:translate(-50%,-50%);
+
+width:70px;
+height:70px;
+
+background:gold;
+
+border-radius:50%;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+font-size:26px;
+
+z-index:5;
+
+box-shadow:
+0 0 20px gold;
+
+cursor:pointer;
+}
+
+.click-text{
+margin-top:25px;
+font-size:18px;
+opacity:.9;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{
+background:linear-gradient(180deg,#120018,#22002d,#30003f,#14001d);
+overflow:hidden;color:#fff;height:100vh
+}
+.page{position:absolute;inset:0;display:none;justify-content:center;align-items:center;flex-direction:column;padding:20px}
+.active{display:flex}
+.card{
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(18px);
+border:1px solid rgba(255,255,255,.15);
+padding:40px;border-radius:30px;text-align:center;
+max-width:850px;box-shadow:0 0 40px rgba(255,105,180,.15)
+}
+h1{font-size:4rem;text-shadow:0 0 20px pink}
+h2{margin-bottom:20px}
+button{
+padding:14px 30px;border:none;border-radius:40px;
+background:linear-gradient(45deg,#ff4f88,#ff9fc2);
+color:#fff;cursor:pointer;margin-top:15px
+}
+.menu-grid{display:flex;gap:20px;flex-wrap:wrap;justify-content:center}
+.gift{
+width:180px;height:180px;display:flex;flex-direction:column;
+justify-content:center;align-items:center;font-size:55px;
+background:rgba(255,255,255,.08);border-radius:25px;cursor:pointer
+}
+.gift span{font-size:18px;margin-top:10px}
+.gallery{display:flex;gap:20px;flex-wrap:wrap;justify-content:center}
+.gallery img{
+width:220px;height:300px;object-fit:cover;background:#fff;padding:10px;border-radius:10px
+}
+.record{
+width:250px;height:250px;border-radius:50%;background:#000;
+position:relative;animation:spin 5s linear infinite
+}
+.record:before{
+content:'';position:absolute;inset:35px;border:2px solid #444;border-radius:50%
+}
+.center{
+width:70px;height:70px;border-radius:50%;background:#ff4f88;
+position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)
+}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.firefly{
+position:fixed;width:4px;height:4px;border-radius:50%;
+background:#fff8a6;box-shadow:0 0 20px #fff8a6;
+animation:fly 12s linear infinite alternate
+}
+@keyframes fly{
+0%{transform:translate(0,0)}
+50%{transform:translate(120px,-180px)}
+100%{transform:translate(-80px,-60px)}
+}
+.petal{position:fixed;animation:fall linear infinite}
+@keyframes fall{
+0%{transform:translateY(-100px) rotate(0)}
+100%{transform:translateY(120vh) rotate(720deg)}
+}
+.flower{position:fixed;font-size:80px;animation:sway 5s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+.f1{left:0;bottom:0}.f2{right:0;bottom:0}.f3{left:20px;top:0}.f4{right:20px;top:0}
+</style>
+</head>
+<body>
+
+<div class="flower f1">🌸</div>
+<div class="flower f2">🌹</div>
+<div class="flower f3">🌺</div>
+<div class="flower f4">🌷</div>
+
+<section id="welcome" class="page active">
+
+    <div class="envelope-container">
+    
+    <div class="envelope">
+    
+    <div class="seal"
+    onclick="openEnvelope()">
+    💛
+    </div>
+    
+    </div>
+    
+    <p class="click-text">
+    Click the seal to open
+    </p>
+    
+    </div>
+    
+    </section>
+
+<section id="menu" class="page">
+<div class="card">
+<h2>Choose a Gift 🎁</h2>
+<div class="menu-grid">
+<div class="gift" onclick="showPage('letter')">💌<span>Letter</span></div>
+<div class="gift" onclick="showPage('song')">🎵<span>Song</span></div>
+<div class="gift" onclick="showPage('memories')">📸<span>Memories</span></div>
+</div>
+<button onclick="showPage('welcome')">Back</button>
+</div>
+</section>
+
+<section id="letter" class="page">
+    <div class="card">
+    
+    <h2>💌 Letter</h2>
+    
+    <p style="line-height:2">
+        My Baby <br>
+
+        Habang nasa video call tayo at ginagawa ko ito para sa'yo, ikaw naman diyan ay patuloy na nagre-review para sa board exam mo. Gusto ko lang sabihin na sobrang proud ako sa'yo.
+        Alam kong hindi madali ang pinagdadaanan mo ngayon, pero nakikita ko kung gaano ka kasipag at ka-dedicated sa pangarap mo. Kahit napapagod ka,tuloy ka pa rin, at sobrang naa-admire ko iyon.
+        Baby, don't be too hard on yourself. You're doing better than you think.
+        And before this day ends, I just want to remind you:
+        Magtiwala ka sa sarili mo, future Teacher. Naniniwala ako sa'yo at lagi akong nasa tabi mo, cheering for you every step of the way.<br>
+        You did a great job today, my baby. 🤍
+        I love youuuuu!!!. ❤️
+        
+    </p>
+    
+    <div style="margin-top:20px;">
+    <button onclick="showPage('menu')">⬅ Back</button>
+    
+    </div>
+    
+    </div>
+    </section>
+
+    <section id="song" class="page">
+        <div class="card">
+        
+        <h2>🎵 Song For You</h2>
+        
+        <div class="record">
+        <div class="center"></div>
+        </div>
+        
+        <br>
+        
+        <audio controls>
+        <source src="song.mp3" type="audio/mpeg">
+        </audio>
+        
+        <div style="margin-top:20px;">
+            <button onclick="showPage('menu')">⬅ Back</button>
+        </div>
+        
+        </div>
+        </section>
+
+        <section id="memories" class="page">
+            <div class="card">
+            
+            <h2>📸 Our Memories</h2>
+            
+            <div class="gallery">
+            <img src="pic1.jpg">
+            <img src="pic2.jpg">
+            <img src="pic3.jpg">
+            </div>
+            
+            <div style="margin-top:20px;">
+                <button onclick="showPage('menu')">⬅ Back</button>
+            </div>
+            
+            </div>
+            </section>
+
+<script>
+function showPage(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+
+/* ENVELOPE OPEN */
+
+function openEnvelope(){
+
+const envelope =
+document.querySelector('.envelope');
+
+envelope.style.transform =
+'scale(1.1) rotate(-2deg)';
+
+setTimeout(()=>{
+
+showPage('menu');
+
+},600);
+
+}
+
+/* FIREFLIES */
+
+for(let i=0;i<220;i++){
+
+const f=document.createElement('div');
+
+f.className='firefly';
+
+f.style.left=Math.random()*100+'vw';
+f.style.top=Math.random()*100+'vh';
+
+document.body.appendChild(f);
+
+}
+
+/* PETALS */
+
+for(let i=0;i<80;i++){
+
+const p=document.createElement('div');
+
+p.className='petal';
+
+p.innerHTML='🌸';
+
+p.style.left=Math.random()*100+'vw';
+
+p.style.animationDuration=
+(8+Math.random()*10)+'s';
+
+document.body.appendChild(p);
+
+}
+</script>
+</body>
+</html>
